@@ -2,6 +2,9 @@
 """
 scripts/downstream/figures/plot_auc_scatter_all.py
 Per-species ROC-AUC: original vs compressed audio scatter plots.
+Used by plot_pretrained_figure.py and plot_fine_tuned_on_og_auc.py to generate 
+panels (b) and (c) of the pre-trained BirdNET figure, and panels (b) and (c) of the fine-tuned on original figure.
+
 MEE/BES Publication format:
   - Roman numerals (i-x) next to highlighted dots with direct leader arrows
   - Complete species names + Delta-AUC listed in a key box
