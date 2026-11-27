@@ -33,7 +33,7 @@ OPUS_KEEP = [8.0, 14.0, 24.0]
 
 DATASET_CONFIG = {
     'northeastern': {
-        'path'   : RESULTS_BASE / 'northeastern' / 'macro_metrics_ovr.csv',
+        'path'   : RESULTS_BASE / 'northeastern' / 'macro_metrics.csv',
         'roc_col': 'macro_roc_auc',
         'label'  : 'Northeastern birds',
     },
@@ -43,7 +43,7 @@ DATASET_CONFIG = {
         'label'  : 'AnuraSet',
     },
     'lemur': {
-        'path'   : RESULTS_BASE / 'lemur' / 'macro_metrics_temporal.csv',
+        'path'   : RESULTS_BASE / 'lemur' / 'macro_metrics.csv',
         'roc_col': 'roc_auc',
         'label'  : 'Lemur',
     },

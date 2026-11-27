@@ -41,7 +41,7 @@ DAC_KBPS = {2: 1.78, 3: 2.67, 6: 5.33, 9: 8.0}
 def main():
     plt.rcParams['font.family'] = 'Arial'
 
-    path = RESULTS_DIR / 'macro_metrics_ovr.csv'
+    path = RESULTS_DIR / 'macro_metrics.csv'
     if not path.exists():
         print(f"ERROR: not found: {path}")
         return

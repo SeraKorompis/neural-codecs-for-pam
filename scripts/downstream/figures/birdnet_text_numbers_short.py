@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from plot_auc_scatter_all import load_and_pivot_data, BIRDNET_RES_DIR
 
 tag = sys.argv[1] if len(sys.argv) > 1 else 'encodec_6.0'
-path = next(BIRDNET_RES_DIR / n for n in ['per_species_ovr.csv', 'per_species.csv']
+path = next(BIRDNET_RES_DIR / n for n in ['per_species.csv']
             if (BIRDNET_RES_DIR / n).exists())
 sp = load_and_pivot_data(path, 'birdnet')
 if 'species' in sp.columns:

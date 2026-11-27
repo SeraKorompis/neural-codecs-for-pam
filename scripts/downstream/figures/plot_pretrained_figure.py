@@ -158,9 +158,9 @@ def main():
     plt.rcParams['font.sans-serif'] = ['Arial', 'DejaVu Sans']
 
     macro_path = first_existing(BIRDNET_RES_DIR,
-                                ['macro_metrics_ovr.csv', 'macro_metrics.csv'])
+                                ['macro_metrics.csv'])
     species_path = first_existing(BIRDNET_RES_DIR,
-                                  ['per_species_ovr.csv', 'per_species.csv'])
+                                  ['per_species.csv'])
     print(f"Macro metrics: {macro_path}")
     print(f"Per species:   {species_path}")
 

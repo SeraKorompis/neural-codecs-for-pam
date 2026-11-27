@@ -48,7 +48,7 @@ XLIM = (-1.05, 1.05)
 
 def evaluated_species(fallback):
     """The species used in the AUC analysis (at least 10 test positives)."""
-    path = next(BIRDNET_RES_DIR / n for n in ['per_species_ovr.csv', 'per_species.csv']
+    path = next(BIRDNET_RES_DIR / n for n in ['per_species.csv']
                 if (BIRDNET_RES_DIR / n).exists())
     sp = load_and_pivot_data(path, 'birdnet')
     if 'species' in sp.columns:

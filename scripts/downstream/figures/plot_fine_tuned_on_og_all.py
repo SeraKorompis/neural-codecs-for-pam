@@ -4,6 +4,7 @@ scripts/downstream/figures/plot_fine_tuned_on_og_all.py
 
 Plot all metrics (ROC-AUC, precision, recall) for fine-tuned classifiers
 trained on original raw data, one panel per dataset. Each panel shows the metric against
+bitrate for every codec. 
 
 """
 import sys
@@ -34,7 +35,7 @@ OPUS_KEEP = [8.0, 14.0, 24.0]
 
 DATASET_CONFIG = {
     'northeastern': {
-        'path'    : RESULTS_BASE / 'northeastern' / 'macro_metrics_ovr.csv',
+        'path'    : RESULTS_BASE / 'northeastern' / 'macro_metrics.csv',
         'roc_col' : 'macro_roc_auc',
         'prec_col': 'precision_fixed_f1',
         'rec_col' : 'recall_fixed_f1',
@@ -48,7 +49,7 @@ DATASET_CONFIG = {
         'label'   : 'AnuraSet',
     },
     'lemur': {
-        'path'    : RESULTS_BASE / 'lemur' / 'macro_metrics_temporal.csv',
+        'path'    : RESULTS_BASE / 'lemur' / 'macro_metrics.csv',
         'roc_col' : 'roc_auc',
         'prec_col': 'precision_fixed_f1',
         'rec_col' : 'recall_fixed_f1',

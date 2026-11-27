@@ -52,8 +52,8 @@ CODEC_LABELS = {
 
 DATASET_CONFIG = {
     'northeastern': {
-        'orig_path'    : RESULTS_BASE / 'on_original'   / 'northeastern' / 'macro_metrics_ovr.csv',
-        'comp_path'    : RESULTS_BASE / 'on_compressed' / 'northeastern' / 'macro_metrics_ovr.csv',
+        'orig_path'    : RESULTS_BASE / 'on_original'   / 'northeastern' / 'macro_metrics.csv',
+        'comp_path'    : RESULTS_BASE / 'on_compressed' / 'northeastern' / 'macro_metrics.csv',
         'roc_col_orig' : 'macro_roc_auc',
         'roc_col_comp' : 'macro_roc_auc',
         'label'        : 'Northeastern birds',
@@ -66,8 +66,8 @@ DATASET_CONFIG = {
         'label'        : 'AnuraSet',
     },
     'lemur': {
-        'orig_path'    : RESULTS_BASE / 'on_original'   / 'lemur' / 'macro_metrics_temporal.csv',
-        'comp_path'    : RESULTS_BASE / 'on_compressed' / 'lemur' / 'macro_metrics_temporal.csv',
+        'orig_path'    : RESULTS_BASE / 'on_original'   / 'lemur' / 'macro_metrics.csv',
+        'comp_path'    : RESULTS_BASE / 'on_compressed' / 'lemur' / 'macro_metrics.csv',
         'roc_col_orig' : 'roc_auc',
         'roc_col_comp' : 'roc_auc',
         'label'        : 'Lemur',

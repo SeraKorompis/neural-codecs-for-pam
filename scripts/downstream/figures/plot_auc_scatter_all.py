@@ -340,13 +340,13 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
 
     if args.dataset == 'birdnet':
-        csv_file           = BIRDNET_RES_DIR / 'per_species_ovr.csv'
-        macro_metrics_path = BIRDNET_RES_DIR / 'macro_metrics_ovr.csv'
+        csv_file           = BIRDNET_RES_DIR / 'per_species.csv'
+        macro_metrics_path = BIRDNET_RES_DIR / 'macro_metrics.csv'
         auc_min            = 0.50
         auc_max            = 1.01
     elif args.dataset == 'northeastern':
-        csv_file           = NORTHEASTERN_RES_DIR / 'per_species_ovr.csv'
-        macro_metrics_path = NORTHEASTERN_RES_DIR / 'macro_metrics_ovr.csv'
+        csv_file           = NORTHEASTERN_RES_DIR / 'per_species.csv'
+        macro_metrics_path = NORTHEASTERN_RES_DIR / 'macro_metrics.csv'
         auc_min            = 0.50
         auc_max            = 1.01
     else:  # anuraset

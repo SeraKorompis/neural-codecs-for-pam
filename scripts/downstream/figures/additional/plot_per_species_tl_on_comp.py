@@ -55,8 +55,8 @@ DATASET_CONFIG = {
         'label'    : 'AnuraSet',
     },
     'northeastern': {
-        'orig_path': RESULTS_BASE / 'on_original'   / 'northeastern' / 'per_species_ovr.csv',
-        'comp_path': RESULTS_BASE / 'on_compressed' / 'northeastern' / 'per_species_ovr.csv',
+        'orig_path': RESULTS_BASE / 'on_original'   / 'northeastern' / 'per_species.csv',
+        'comp_path': RESULTS_BASE / 'on_compressed' / 'northeastern' / 'per_species.csv',
         'label'    : 'Northeastern US Soundscapes',
     },
 }
