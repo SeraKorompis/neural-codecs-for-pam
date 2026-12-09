@@ -10,6 +10,7 @@ Usage:
     SOURCE_DIR    = Path(PATHS['source_dir'])
     RESULTS_DIR = Path(PATHS['results_dir'])
 """
+import os
 import yaml
 from pathlib import Path
 
@@ -17,7 +18,7 @@ PROJECT_ROOT = Path(__file__).parent.parent
 
 
 def load_config() -> dict:
-    config_path = PROJECT_ROOT / 'config.yaml'
+    config_path = PROJECT_ROOT / os.environ.get('PAM_CONFIG', 'config.yaml')
     if not config_path.exists():
         raise FileNotFoundError(
             f"config.yaml not found at {config_path}.\n"
