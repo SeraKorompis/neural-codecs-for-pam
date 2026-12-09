@@ -9,12 +9,12 @@ cd "$(dirname "$0")"
 python scripts/downstream/figures/plot_pretrained_figure.py
 
 # Transfer-learned classifier trained on raw audio: macro ROC-AUC against bitrate
-python scripts/downstream/figures/plot_fine_tuned_on_og.py
+python scripts/downstream/figures/plot_fine_tuned_on_og_auc.py
 
 # Change in AUC from training on compressed audio (ΔAUC)
 python scripts/downstream/figures/plot_fine_tuning_delta.py
 
-# Per-species confidence change (needs about 32 GB of memory and 30 mins)
+# Per-species confidence change
 python scripts/downstream/figures/plot_confidence_violins.py --codec encodec --kbps 6.0
 
 # Numbers quoted in the text (ΔAUC ranges, counts, per-condition values)
