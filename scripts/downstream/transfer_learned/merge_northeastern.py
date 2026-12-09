@@ -1,4 +1,4 @@
-# scripts/downstream/transfer_learned/merge_northeastern_ovr.py
+# scripts/downstream/transfer_learned/merge_northeastern.py
 import pandas as pd
 from pathlib import Path
 import sys
@@ -13,6 +13,9 @@ macro_files = sorted(per_cond_dir.glob('macro_metrics_*.csv'))
 per_sp_files = sorted(per_cond_dir.glob('per_species_*.csv'))
 
 print(f"Found {len(macro_files)} macro files, {len(per_sp_files)} per-species files")
+
+if not macro_files or not per_sp_files:
+    sys.exit(f"No per-condition files in {per_cond_dir}")
 
 pd.concat([pd.read_csv(f) for f in macro_files]).to_csv(
     results_dir / 'macro_metrics.csv', index=False)
