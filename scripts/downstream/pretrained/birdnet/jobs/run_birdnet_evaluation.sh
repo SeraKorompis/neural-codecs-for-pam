@@ -9,7 +9,10 @@
 # Optional variables, set with `qsub -v`:
 #   CODECS     conditions to evaluate (default: all of them). One value with -v, e.g.
 #              -v CODECS=original. For several, use: CODECS="mp3 opus" qsub -V <script>
+#   BITRATES   bitrates to evaluate, separated by colons (default: all), e.g. 8 or 8:16.
+#              For DAC use the number of codebooks (2, 3, 6, 9).
 #   CONDA_ENV  conda environment name (default: conda-birdnet-env)
+#   PAM_CONFIG alternative config file (for test runs into a scratch folder)
 
 echo "Job ID: $PBS_JOBID"
 echo "Started: $(date)"
@@ -24,15 +27,18 @@ export PYTHONUNBUFFERED=1
 
 CODECS="${CODECS//:/ }"
 CODECS="${CODECS:-original encodec dac mp3 opus}"
+BITRATES="${BITRATES//:/,}"
 
-# Read paths from config.yaml via src.config
+# Read paths from config.yaml (or PAM_CONFIG) via src.config
 RESULTS_DIR=$(python3 -c "import sys; sys.path.insert(0, '.'); from src.config import PATHS; print(PATHS['results_dir'])")
+echo "Results folder: $RESULTS_DIR"
 EVAL="python scripts/downstream/pretrained/birdnet/evaluate_birdnet.py"
 RECON="${RESULTS_DIR}/downstream/pretrained/birdnet/raw/detections_reconstructed_lowthresh.csv"
 
-# run_eval CODEC BITRATE KBPS: evaluate one condition if its codec is selected
+# run_eval CODEC BITRATE KBPS: evaluate one condition if its codec and bitrate are selected
 run_eval() {
     [[ " $CODECS " == *" $1 "* ]] || return 0
+    [[ -z "$BITRATES" || ",$BITRATES," == *",$2,"* ]] || return 0
     $EVAL --detections_csv "$RECON" \
           --condition "$1$2" --codec "$1" --bitrate "$2" --kbps "$3"
 }
