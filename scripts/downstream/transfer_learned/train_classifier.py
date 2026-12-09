@@ -8,8 +8,8 @@ BirdNET embeddings. Supports training on original or compressed audio
 embeddings to evaluate domain-matched training as a mitigation strategy.
 Supported datasets:
     anuraset          -- multilabel, 42 anuran species, clip-level
-    lemur_temporal    -- binary, roar vs no-roar, temporal train/test split
-    northeastern_ovr  -- multilabel, per-species OneVsRest with background
+    lemur             -- binary, roar vs no-roar, temporal train/test split
+    northeastern      -- multilabel, per-species OneVsRest with background
                           negatives (all non-positive train windows),
                           evaluated on the train set
 Saves to:
@@ -21,10 +21,10 @@ Usage:
         --dataset anuraset
     # Train on compressed audio (domain-matched)
     python scripts/downstream/transfer_learned/train_classifier.py \
-        --dataset lemur_temporal --train_source encodec --train_bitrate 6.0
+        --dataset lemur --train_source encodec --train_bitrate 6.0
     # Train the Northeastern OneVsRest classifier (background negatives)
     python scripts/downstream/transfer_learned/train_classifier.py \
-        --dataset northeastern_ovr --train_source original
+        --dataset northeastern --train_source original
 """
 import argparse
 import json
@@ -56,7 +56,7 @@ DATASET_CONFIG = {
         'species'   : 'anuraset_species_cols.json',
         'multilabel': True,
     },
-    'lemur_temporal': {
+    'lemur': {
         'emb_dir'   : Path(PATHS['results_dir']) / 'downstream' / 'transfer_learned' / 'embeddings' / 'lemur',
         'train_emb' : 'lemur_all_original_embeddings.npy',
         'train_lbl' : 'lemur_all_labels.npy',
@@ -67,7 +67,7 @@ DATASET_CONFIG = {
         'train_idx' : 'lemur_temporal_train_indices.npy',
         'test_idx'  : 'lemur_temporal_test_indices.npy',
     },
-    'northeastern_ovr': {
+    'northeastern': {
         'emb_dir'   : Path(PATHS['results_dir']) / 'downstream' / 'transfer_learned' / 'embeddings' / 'northeastern',
         'species'   : 'northeastern_species_cols.json',
         'multilabel': True,
@@ -155,11 +155,10 @@ def evaluate_binary(y_true, y_scores):
 
 # ---------------------------------------------------------------------------
 # STANDARD TRAIN/TEST PIPELINE
-# (anuraset, lemur_temporal)
+# (anuraset, lemur)
 # ---------------------------------------------------------------------------
 def run_standard(args):
-    results_dataset = 'lemur' if args.dataset == 'lemur_temporal' \
-                  else args.dataset
+    results_dataset = args.dataset
     config  = DATASET_CONFIG[args.dataset]
     emb_dir = config['emb_dir']
 
@@ -168,11 +167,11 @@ def run_standard(args):
     # Resolve classifier output directory
     if args.train_source == 'original':
         clf_dir = RESULTS_BASE / 'on_original' / results_dataset / 'classifiers' / \
-          ('classifier_temporal' if args.dataset == 'lemur_temporal' else
+          ('classifier_temporal' if args.dataset == 'lemur' else
            '')
     else:
         clf_dir = RESULTS_BASE / 'on_compressed' / results_dataset / 'classifiers' / \
-                    (f'classifier_temporal_{source_tag}' if args.dataset == 'lemur_temporal'
+                    (f'classifier_temporal_{source_tag}' if args.dataset == 'lemur'
                     else f'classifier_{source_tag}')
     clf_dir.mkdir(parents=True, exist_ok=True)
 
@@ -186,7 +185,7 @@ def run_standard(args):
     if args.train_source == 'original':
         train_emb_path = emb_dir / config['train_emb']
     else:
-        if args.dataset == 'lemur_temporal':
+        if args.dataset == 'lemur':
             train_emb_path = emb_dir / f'lemur_all_{source_tag}_embeddings.npy'
         else:
             train_emb_path = emb_dir / \
@@ -202,7 +201,7 @@ def run_standard(args):
     X_all_test  = np.load(emb_dir / config['test_emb'])
     y_all_test  = np.load(emb_dir / config['test_lbl'])
 
-    # Apply index subsetting if specified (e.g. lemur_temporal)
+    # Apply index subsetting if specified (e.g. lemur)
     if 'train_idx' in config:
         train_idx = np.load(emb_dir / config['train_idx'])
         test_idx  = np.load(emb_dir / config['test_idx'])
@@ -277,7 +276,7 @@ def run_standard(args):
 # NORTHEASTERN ONE-VS-REST PIPELINE (not target species: background + other species positives, train-set eval)
 # ---------------------------------------------------------------------------
 def run_northeastern_ovr(args):
-    emb_dir = DATASET_CONFIG['northeastern_ovr']['emb_dir']
+    emb_dir = DATASET_CONFIG['northeastern']['emb_dir']
     source_tag, train_bitrate = resolve_source_tag(args.train_source, args.train_bitrate)
 
     if args.train_source == 'original':
@@ -406,8 +405,8 @@ def main():
         description='Train downstream classifier on BirdNET embeddings')
     parser.add_argument('--dataset', required=True,
                         choices=['anuraset',
-                                 'lemur_temporal',
-                                 'northeastern_ovr'],)
+                                 'lemur',
+                                 'northeastern'],)
     parser.add_argument('--train_source', default='original',
                         choices=['original', 'encodec', 'dac', 'mp3', 'opus'],
                         help='Audio source for train embeddings')
@@ -418,7 +417,7 @@ def main():
     if args.train_source != 'original' and args.train_bitrate is None:
         parser.error('--train_bitrate required when --train_source is not original')
 
-    if args.dataset == 'northeastern_ovr':
+    if args.dataset == 'northeastern':
         run_northeastern_ovr(args)
     else:
         run_standard(args)

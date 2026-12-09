@@ -7,16 +7,15 @@ Supports two evaluation scenarios:
     1. Trained on original, evaluated on compressed (default)
        --dataset anuraset --source encodec --bitrate 6.0
     2. Domain-matched: trained on compressed, evaluated on same compressed
-       --dataset lemur_temporal --source dac --bitrate 9 \
+       --dataset lemur --source dac --bitrate 9 \
        --train_source dac --train_bitrate 9
-Supported datasets: anuraset, lemur_temporal,
-                    northeastern_ovr
+Supported datasets: anuraset, lemur, northeastern
 Saves to:
     On original classifier:
         results/downstream/transfer_learned/on_original/{dataset}/
     Domain-matched classifier:
         results/downstream/transfer_learned/on_compressed/{dataset}/
-    northeastern_ovr per-condition files (to avoid race conditions):
+    northeastern per-condition files (to avoid race conditions):
         results/downstream/transfer_learned/on_original/northeastern/raw/per_condition/
 """
 import argparse
@@ -46,7 +45,7 @@ DATASET_CONFIG = {
         'ovr'        : False,
         'temporal'   : False,
     },
-    'lemur_temporal': {
+    'lemur': {
         'emb_dir'    : Path(PATHS['results_dir']) / 'downstream' / 'transfer_learned' / 'embeddings' / 'lemur',
         'all_emb'    : 'lemur_all_original_embeddings.npy',
         'all_lbl'    : 'lemur_all_labels.npy',
@@ -57,7 +56,7 @@ DATASET_CONFIG = {
         'ovr'        : False,
         'temporal'   : True,
     },
-    'northeastern_ovr': {
+    'northeastern': {
         'emb_dir'    : Path(PATHS['results_dir']) / 'downstream' / 'transfer_learned' / 'embeddings' / 'northeastern',
         'test_lbl'   : None,
         'species'    : 'northeastern_species_cols.json',
@@ -71,11 +70,11 @@ THRESHOLD_SCAN = np.arange(0.1, 0.91, 0.05)
 # HELPERS
 # ---------------------------------------------------------------------------
 def get_emb_path(emb_dir, dataset, source, bitrate):
-    if dataset == 'northeastern_ovr':
+    if dataset == 'northeastern':
         if source == 'original':
             return emb_dir / 'northeastern_all_original_embeddings.npy'
         return emb_dir / f'northeastern_all_{source}{bitrate}_embeddings.npy'
-    if dataset == 'lemur_temporal':
+    if dataset == 'lemur':
         if source == 'original':
             return emb_dir / 'lemur_all_original_embeddings.npy'
         return emb_dir / f'lemur_all_{source}{bitrate}_embeddings.npy'
@@ -92,14 +91,14 @@ def get_kbps(source, bitrate):
     return float(bitrate)
 
 def get_clf_dir(dataset, train_source, train_bitrate):
-    if dataset == 'northeastern_ovr':
+    if dataset == 'northeastern':
         if train_source == 'original':
             return RESULTS_BASE / 'on_original' / 'northeastern' / \
                    'classifiers' / 'binary_classifiers_ovr_original'
         tag = f'{train_source}{train_bitrate}'
         return RESULTS_BASE / 'on_compressed' / 'northeastern' / \
                'classifiers' / f'binary_classifiers_ovr_{tag}'
-    if dataset == 'lemur_temporal':
+    if dataset == 'lemur':
         if train_source == 'original':
             return RESULTS_BASE / 'on_original' / 'lemur' / \
                    'classifiers' / 'classifier_temporal'
@@ -114,25 +113,17 @@ def get_clf_dir(dataset, train_source, train_bitrate):
 
 def get_results_dir(dataset, train_source, train_bitrate):
     results_dataset = {
-        'northeastern_ovr' : 'northeastern',
-        'lemur_temporal'   : 'lemur',
+        'northeastern' : 'northeastern',
+        'lemur'   : 'lemur',
     }.get(dataset, dataset)
     if train_source == 'original':
         return RESULTS_BASE / 'on_original' / results_dataset
     return RESULTS_BASE / 'on_compressed' / results_dataset
 
 def get_metrics_filename(dataset):
-    if dataset == 'northeastern_ovr':
-        return 'macro_metrics_ovr.csv'
-    if dataset == 'lemur_temporal':
-        return 'macro_metrics_temporal.csv'
     return 'macro_metrics.csv'
 
 def get_per_species_filename(dataset):
-    if dataset == 'northeastern_ovr':
-        return 'per_species_ovr.csv'
-    if dataset == 'lemur_temporal':
-        return 'per_species_temporal.csv'
     return 'per_species.csv'
 
 def append_csv(path: Path, row: dict):
@@ -390,12 +381,12 @@ def evaluate_northeastern_ovr(embeddings, clf, scaler, fixed_thr_f1,
     per_cond_dir.mkdir(parents=True, exist_ok=True)
 
     pd.DataFrame([macro_row]).to_csv(
-        per_cond_dir / f'macro_metrics_ovr_{condition}.csv', index=False)
-    print(f"  Saved to per_condition/macro_metrics_ovr_{condition}.csv")
+        per_cond_dir / f'macro_metrics_{condition}.csv', index=False)
+    print(f"  Saved to per_condition/macro_metrics_{condition}.csv")
 
     pd.DataFrame(per_species_rows).to_csv(
-        per_cond_dir / f'per_species_ovr_{condition}.csv', index=False)
-    print(f"  Saved to per_condition/per_species_ovr_{condition}.csv")
+        per_cond_dir / f'per_species_{condition}.csv', index=False)
+    print(f"  Saved to per_condition/per_species_{condition}.csv")
 
 # ---------------------------------------------------------------------------
 # MAIN
@@ -404,8 +395,8 @@ def main():
     parser = argparse.ArgumentParser(
         description='Evaluate transfer-learned classifier on compressed embeddings')
     parser.add_argument('--dataset', required=True,
-                        choices=['anuraset', 'lemur_temporal',
-                                 'northeastern_ovr'])
+                        choices=['anuraset', 'lemur',
+                                 'northeastern'])
     parser.add_argument('--source', required=True,
                         choices=['original', 'encodec', 'dac', 'mp3', 'opus'])
     parser.add_argument('--bitrate', default=None)
@@ -525,8 +516,8 @@ def main():
         macro_row['codec']     = args.source
         macro_row['bitrate']   = bitrate
         macro_row['kbps']      = kbps
-        append_csv(results_dir / 'macro_metrics_temporal.csv', macro_row)
-        print(f"  Appended to macro_metrics_temporal.csv")
+        append_csv(results_dir / 'macro_metrics.csv', macro_row)
+        print(f"  Appended to macro_metrics.csv")
         return
 
     # -----------------------------------------------------------------------

@@ -9,15 +9,15 @@ results_dir  = Path(PATHS['results_dir']) / 'downstream' / 'transfer_learned' / 
                (sys.argv[1] if len(sys.argv) > 1 else 'on_original') / 'northeastern'
 per_cond_dir = results_dir / 'raw' / 'per_condition'
 
-macro_files = sorted(per_cond_dir.glob('macro_metrics_ovr_*.csv'))
-per_sp_files = sorted(per_cond_dir.glob('per_species_ovr_*.csv'))
+macro_files = sorted(per_cond_dir.glob('macro_metrics_*.csv'))
+per_sp_files = sorted(per_cond_dir.glob('per_species_*.csv'))
 
 print(f"Found {len(macro_files)} macro files, {len(per_sp_files)} per-species files")
 
 pd.concat([pd.read_csv(f) for f in macro_files]).to_csv(
-    results_dir / 'macro_metrics_ovr.csv', index=False)
-print("Saved macro_metrics_ovr.csv")
+    results_dir / 'macro_metrics.csv', index=False)
+print("Saved macro_metrics.csv")
 
 pd.concat([pd.read_csv(f) for f in per_sp_files]).to_csv(
-    results_dir / 'per_species_ovr.csv', index=False)
-print("Saved per_species_ovr.csv")
+    results_dir / 'per_species.csv', index=False)
+print("Saved per_species.csv")

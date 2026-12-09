@@ -216,7 +216,7 @@ python scripts/downstream/transfer_learned/train_classifier.py \
 
 # Northeastern US Soundscapes 
 python scripts/downstream/transfer_learned/train_classifier.py \
-    --dataset northeastern_ovr --train_source original
+    --dataset northeastern --train_source original
 ```
 ### 4. Evaluate classifier
 
