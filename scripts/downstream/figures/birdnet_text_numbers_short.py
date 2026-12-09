@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Four numbers for the BirdNET paragraph (EnCodec 6 kbps by default).
-Usage: python scripts/downstream/figures/birdnet_text_numbers_short.py [tag]
+Usage: python scripts/downstream/analysis/birdnet_text_numbers.py [tag]
 tag examples: encodec_6.0 (default), dac_5.33, encodec_24.0, dac_8.0
 """
 import sys
 from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent
 sys.path.append(str(PROJECT_ROOT))
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(PROJECT_ROOT / 'scripts' / 'downstream' / 'figures'))
 from plot_auc_scatter_all import load_and_pivot_data, BIRDNET_RES_DIR
 
 tag = sys.argv[1] if len(sys.argv) > 1 else 'encodec_6.0'
