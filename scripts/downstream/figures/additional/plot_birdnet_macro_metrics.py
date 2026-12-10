@@ -17,7 +17,7 @@ sys.path.append(str(PROJECT_ROOT))
 from src.config import PATHS
 
 RESULTS_DIR = Path(PATHS['results_dir']) / 'downstream' / 'pretrained' / 'birdnet'
-FIGS_DIR    = Path(PATHS['figures_dir']) / 'downstream'
+FIGS_DIR    = Path(PATHS['figures_dir']) / 'downstream' / 'additional'
 FIGS_DIR.mkdir(parents=True, exist_ok=True)
 
 ENCODEC_COLOR = '#1f77b4'

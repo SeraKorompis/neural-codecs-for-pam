@@ -39,7 +39,7 @@ BIRDNET_RES_DIR      = RESULTS_DIR / 'downstream' / 'pretrained' / 'birdnet'
 ANURA_RES_DIR        = RESULTS_DIR / 'downstream' / 'transfer_learned' / 'on_original' / 'anuraset'
 ANURA_EMB_DIR        = RESULTS_DIR / 'downstream' / 'transfer_learned' / 'embeddings' / 'anuraset'
 NORTHEASTERN_RES_DIR = RESULTS_DIR / 'downstream' / 'transfer_learned' / 'on_original' / 'northeastern'
-FIGS_BASE_DIR        = Path(PATHS['figures_dir']) / 'downstream'
+FIGS_BASE_DIR        = Path(PATHS['figures_dir']) / 'downstream' / 'transfer_learned'
 
 # ---------------------------------------------------------------------------
 # CONFIGS

@@ -44,7 +44,7 @@ from src.config import PATHS
 RESULTS_DIR = Path(PATHS['results_dir'])
 SOURCE_DIR  = Path(PATHS['source_dir'])
 RECON_ROOT  = Path(PATHS['recon_dir'])
-FIGS_DIR    = Path(PATHS['figures_dir']) / 'downstream'
+FIGS_DIR    = Path(PATHS['figures_dir']) / 'downstream' / 'additional'
 FIGS_DIR.mkdir(parents=True, exist_ok=True)
 
 BIRDNET_RAW_DIR = RESULTS_DIR / 'downstream' / 'pretrained' / 'birdnet' / 'raw'

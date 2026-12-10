@@ -32,7 +32,7 @@ from src.config import PATHS
 # PATHS
 # ---------------------------------------------------------------------------
 RESULTS_BASE = Path(PATHS['results_dir']) / 'downstream' / 'transfer_learned'
-FIGS_DIR     = Path(PATHS['figures_dir']) / 'downstream'
+FIGS_DIR     = Path(PATHS['figures_dir']) / 'downstream' / 'additional'
 FIGS_DIR.mkdir(parents=True, exist_ok=True)
 
 MIN_POS_TEST  = 10

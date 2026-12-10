@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-scripts/downstream/figures/plot_violin_with_spectrograms_lemur.py
+scripts/downstream/figures/additional/plot_violin_with_spectrograms_lemur.py
 Lemur figure formatted for MEE:
     (a) Top:    Confidence change violin (single violin, all roar calls)
                 Points: (i)(ii) most degraded, (iii)(iv) least degraded
@@ -22,7 +22,7 @@ import matplotlib.ticker as ticker
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent
+PROJECT_ROOT = Path(__file__).resolve().parents[4]
 sys.path.append(str(PROJECT_ROOT))
 from src.config import PATHS
 
@@ -32,7 +32,7 @@ from src.config import PATHS
 RESULTS_DIR      = Path(PATHS['results_dir'])
 SOURCE_DIR       = Path(PATHS['source_dir'])
 RECON_ROOT       = Path(PATHS['recon_dir'])
-FIGS_DIR         = Path(PATHS['figures_dir']) / 'downstream'
+FIGS_DIR         = Path(PATHS['figures_dir']) / 'downstream' / 'additional'
 FIGS_DIR.mkdir(parents=True, exist_ok=True)
 
 LEMUR_SCORES_DIR = RESULTS_DIR / 'downstream' / 'transfer_learned' / \

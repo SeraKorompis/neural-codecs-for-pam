@@ -26,7 +26,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 from src.config import PATHS
 
 RESULTS_BASE  = Path(PATHS['results_dir']) / 'downstream' / 'transfer_learned'
-FIGS_DIR      = Path(PATHS['figures_dir']) / 'downstream'
+FIGS_DIR      = Path(PATHS['figures_dir']) / 'downstream' / 'additional'
 FIGS_DIR.mkdir(parents=True, exist_ok=True)
 
 DAC_KBPS      = {2: 1.78, 3: 2.67, 6: 5.33, 9: 8.0}
