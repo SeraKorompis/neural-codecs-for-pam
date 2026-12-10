@@ -33,6 +33,10 @@ BITRATES="${BITRATES//:/,}"
 RESULTS_DIR=$(python3 -c "import sys; sys.path.insert(0, '.'); from src.config import PATHS; print(PATHS['results_dir'])")
 echo "Results folder: $RESULTS_DIR"
 EVAL="python scripts/downstream/pretrained/birdnet/evaluate_birdnet.py"
+FAIL=0
+EVAL_CMD="$EVAL"
+eval_birdnet() { $EVAL_CMD "$@" || FAIL=1; }
+EVAL=eval_birdnet
 RECON="${RESULTS_DIR}/downstream/pretrained/birdnet/raw/detections_reconstructed_lowthresh.csv"
 
 # run_eval CODEC BITRATE KBPS: evaluate one condition if its codec and bitrate are selected
@@ -58,4 +62,5 @@ run_eval dac 9 8.0
 for br in 8 16 24; do run_eval mp3 $br $br; done
 for br in 8 14 24; do run_eval opus $br $br; done
 
-echo "Finished: $(date)"
+echo "Finished: $(date) (failures: $FAIL)"
+exit $FAIL

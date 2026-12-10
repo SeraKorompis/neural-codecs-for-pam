@@ -25,10 +25,12 @@ python -c "from src.config import PATHS; print(PATHS)"
 echo "=== 1. Reconstruction: $(date)"
 python -u scripts/reconstruction/run_benchmark.py --dataset northeastern_birds --codec mp3 --bitrates 8 --device cpu --mode test
 
+ulimit -n 65536; echo "open files limit: $(ulimit -n)"
 echo "=== 2. Detection: $(date)"
-CODECS=mp3 BITRATES=8 N_FILES=3 bash $JOBS/run_birdnet_detection.sh
+CONDA_ENV=conda-birdnet-env-test CODECS=mp3 BITRATES=8 N_FILES=3 bash $JOBS/run_birdnet_detection.sh
+test -s "$RESULTS/downstream/pretrained/birdnet/raw/detections_reconstructed_lowthresh.csv" || { echo "Detection produced no output" >&2; exit 1; }
 
 echo "=== 3. Evaluation: $(date)"
-CODECS="original mp3" BITRATES=8 bash $JOBS/run_birdnet_evaluation.sh
+CONDA_ENV=conda-birdnet-env-test CODECS="original mp3" BITRATES=8 bash $JOBS/run_birdnet_evaluation.sh
 
 echo "Chain finished: $(date)"

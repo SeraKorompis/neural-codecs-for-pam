@@ -28,6 +28,7 @@ cd "$PROJECT_ROOT" || exit 1
 
 eval "$(${HOME}/miniforge3/bin/conda shell.bash hook)"
 conda activate "${CONDA_ENV:-conda-birdnet-env}"
+ulimit -n 65536
 export PYTHONUNBUFFERED=1
 
 # Show which folders this run reads from and writes to
@@ -43,5 +44,7 @@ ARGS=()
 [[ -n "$BITRATES" ]]             && ARGS+=(--bitrates "$BITRATES")
 
 python scripts/downstream/pretrained/birdnet/run_birdnet_detection.py "${ARGS[@]}"
+rc=$?
 
-echo "Finished: $(date)"
+echo "Finished: $(date) (exit code $rc)"
+exit $rc
