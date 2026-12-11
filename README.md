@@ -44,8 +44,8 @@ Three bioacoustic datasets are evaluated:
 │   │   ├── compress_anuraset_preprocessed.py  # Compression without evaluation, to obtain
 │   │   │                                 #   compressed AnuraSet (pre-processed) data for transfer-learned classifiers
 │   │   ├── merge_metrics.py              # Merge per-run metric files
-│   │   ├── compute_recon_metrics_agg.py  # Aggregate reconstruction metrics
-│   │   ├── compute_recon_metrics_rtf_agg.py  # Aggregate RTF and reconstruction metrics
+│   │   ├── compute_recon_metrics_agg.py  # Aggregate reconstruction metrics (SI-SNR, STFT)
+│   │   ├── compute_recon_metrics_rtf_agg.py  # Aggregate RTF metrics
 │   │   ├── jobs/                         # PBS job and submit scripts
 │   │   └── figures/                      # Reconstruction quality figures
 │   │
@@ -209,7 +209,7 @@ The pipeline has six stages. Each stage reads the output of the earlier ones it 
 | 1. Reconstruct | Compress and reconstruct audio, compute reconstruction metrics | none | codec |
 | 2. Embeddings | Extract BirdNET embeddings | 1 | BirdNET |
 | 3. Splits | Create temporal train/test splits (Northeastern, Lemur) | 2 | BirdNET |
-| 4. Pre-trained BirdNET | Detect species with pre-trained BirdNET and evaluate | 1, 1-3 (for Northeastern) | BirdNET |
+| 4. Pre-trained BirdNET | Detect species with pre-trained BirdNET and evaluate | 1, 2, 3 (for Northeastern only) | BirdNET |
 | 5. Transfer-learned | Train and evaluate classifiers on the embeddings | 1, 2, 3 | codec |
 | 6. Figures | Make the paper figures | 4, 5 | codec |
 
