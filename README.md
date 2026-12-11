@@ -23,34 +23,59 @@ The pipeline assesses:
 
 Three bioacoustic datasets are evaluated:
 - **AnuraSet:** tropical anurans, Brazil
-- **Northeastern US Soundscapes:**  temperate birds, Ithaca NY, USA
-- **Black-and-White Ruffed Lemur:**  tropical rainforest, Madagascar
+- **Northeastern Birds:**  temperate birds, Ithaca NY, USA
+- **Lemur:**  tropical rainforest, Madagascar
 
 
 ## Repository Structure
 ```
-├── src/ # Core reusable library modules
-│ ├── compress.py # Codec compression pipeline
-│ ├── evaluate.py # Reconstruction quality metrics
-│ ├── codec_embeddings.py # BirdNET embedding extraction
-│ ├── birdnet_eval.py # Pre-trained BirdNET evaluation
-│ ├── figures.py # Figure generation utilities
-│ └── utils.py # Shared utilities
+├── src/                                  # Core reusable library modules
+│   ├── compress.py                       # Codec compression pipeline
+│   ├── evaluate.py                       # Reconstruction quality metrics
+│   ├── codec_embeddings.py               # Saves discrete codec tokens (DAC, EnCodec)
+│   ├── birdnet_eval.py                   # Pre-trained BirdNET evaluation
+│   ├── figures.py                        # Figure generation utilities
+│   ├── config.py                         # Loads config.yaml (or the file in PAM_CONFIG)
+│   └── utils.py                          # Shared utilities
 │
 ├── scripts/
-│ ├── reconstruction/ # Reconstruction quality evaluation
-│ │ ├── run_benchmark.py # Run compression and evaluation for all datasets
-│ │ ├── compress_anuraset_preprocessed.py # Separate running script without evaluation to obtained compressed data for transfer learned AnuraSet classifiers
-│ │ ├── evaluate_recon_at_native_sr.py 
-│ │ ├── compute_recon_metrics_rtf_agg.py # Computes RTF and reconstruction metrics
-│ │ └── figures/ # Reconstruction quality figures
-│ │
-│ └── downstream/ # Downstream classification evaluation
-│   ├── pretrained/ # Pre-trained BirdNET evaluation
-│   ├── transfer_learned/ # Transfer-learned classifier pipeline
-│   └── figures/ # Downstream performance figures
+│   ├── reconstruction/                   # Stage 1: reconstruction and quality metrics
+│   │   ├── run_benchmark.py              # Run compression and evaluation for all datasets: Northeastern Birds, Lemur, AnuraSet (raw)
+│   │   ├── compress_anuraset_preprocessed.py  # Compression without evaluation, to obtain
+│   │   │                                 #   compressed AnuraSet (pre-processed) data for transfer-learned classifiers
+│   │   ├── merge_metrics.py              # Merge per-run metric files
+│   │   ├── compute_recon_metrics_agg.py  # Aggregate reconstruction metrics
+│   │   ├── compute_recon_metrics_rtf_agg.py  # Aggregate RTF and reconstruction metrics
+│   │   ├── jobs/                         # PBS job and submit scripts
+│   │   └── figures/                      # Reconstruction quality figures
+│   │
+│   └── downstream/                       # Downstream classification evaluation
+│       ├── pretrained/birdnet/           # Stage 4: pre-trained BirdNET
+│       │   ├── run_birdnet_detection.py  # Detection on original and reconstructed audio
+│       │   ├── evaluate_birdnet.py       # Metrics from detections
+│       │   └── jobs/                     # Run and submit scripts
+│       ├── transfer_learned/             # Stages 2, 3 and 5: transfer-learned classifiers
+│       │   ├── extract_birdnet_embeddings.py  # Embedding extraction
+│       │   ├── embeddings/               # Per-dataset extraction wrappers
+│       │   ├── create_temporal_split.py  # Temporal train/test splits
+│       │   ├── train_classifier.py       # Train classifiers
+│       │   ├── evaluate_classifier.py    # Evaluate classifiers
+│       │   ├── merge_northeastern.py     # Merge Northeastern results
+│       │   ├── run_transfer_learned.sh   # Train and evaluate for one dataset
+│       │   └── jobs/                     # Embedding extraction job scripts
+│       ├── analysis/                     # Numbers quoted in the paper text
+│       │   ├── birdnet_text_numbers.py
+│       │   └── confidence_shift_numbers.py
+│       └── figures/                      # Stage 6: downstream performance figures
+│           ├── additional/               # Figures not in the paper
+│           └── jobs/                     # Job script for running a figure on HPC
 │
-├── config.yaml.example # Example configuration file
+├── config.yaml.example                   # Example configuration file
+├── requirements-codec.txt                # Codec environment (top-level packages)
+├── requirements-codec-lock.txt           # Codec environment (pinned versions)
+├── requirements-birdnet.txt              # BirdNET environment (top-level packages)
+├── requirements-birdnet-lock.txt         # BirdNET environment (pinned versions)
+├── LICENSE
 └── README.md
 ```
 
@@ -137,8 +162,8 @@ The datasets are not included in this repository. Download them from the sources
 | Dataset | Source | Cite | Licence |
 |---------|--------|------|---------|
 | AnuraSet | [Zenodo](https://zenodo.org/records/8342596) | Cañas et al. (2023) | [CC BY 1.0](https://creativecommons.org/licenses/by/1.0/) |
-| Northeastern US Soundscapes | [Zenodo](https://zenodo.org/records/7079380) | Kahl et al. (2022) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| Black-and-White Ruffed Lemur | [Zenodo](https://zenodo.org/records/6331594) | Batist et al. (2022); Dufourq et al. (2022) | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| Northeastern Birds | [Zenodo](https://zenodo.org/records/7079380) | Kahl et al. (2022) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Lemur | [Zenodo](https://zenodo.org/records/6331594) | Batist et al. (2022) | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 
 **References**
 
@@ -184,7 +209,7 @@ The pipeline has six stages. Each stage reads the output of the earlier ones it 
 | 1. Reconstruct | Compress and reconstruct audio, compute reconstruction metrics | none | codec |
 | 2. Embeddings | Extract BirdNET embeddings | 1 | BirdNET |
 | 3. Splits | Create temporal train/test splits (Northeastern, Lemur) | 2 | BirdNET |
-| 4. Pre-trained BirdNET | Detect species with pre-trained BirdNET and evaluate | 1 | BirdNET |
+| 4. Pre-trained BirdNET | Detect species with pre-trained BirdNET and evaluate | 1, 1-3 (for Northeastern) | BirdNET |
 | 5. Transfer-learned | Train and evaluate classifiers on the embeddings | 1, 2, 3 | codec |
 | 6. Figures | Make the paper figures | 4, 5 | codec |
 
@@ -357,4 +382,5 @@ QUICK=1 PAM_CONFIG=config.test.yaml bash scripts/downstream/transfer_learned/run
 
 ## Contact
 
-Seraphina Korompis, sera.christalia@gmail.com
+For questions or problems with the code, please open an
+[issue](https://github.com/SeraKorompis/neural-codecs-for-pam/issues) on this repository.
