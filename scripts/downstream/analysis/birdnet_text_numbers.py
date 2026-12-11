@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Four numbers for the BirdNET paragraph (EnCodec 6 kbps by default).
-Usage: python scripts/downstream/figures/birdnet_text_numbers_short.py [tag]
+Usage: python scripts/downstream/figures/birdnet_text_numbers.py [tag]
 tag examples: encodec_6.0 (default), dac_5.33, encodec_24.0, dac_8.0
 """
 import sys
